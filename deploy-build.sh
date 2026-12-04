@@ -19,6 +19,6 @@ for f in "${FILES[@]}"; do
   if git cat-file -e "$BASE:$f" 2>/dev/null; then mkdir -p "$OUT/rollback-$STAMP/$(dirname "$f")"; git show "$BASE:$f" > "$OUT/rollback-$STAMP/$f"; fi
 done
 printf '%s\n' "${FILES[@]}" > "$OUT/deploy-$STAMP.files.txt"
-(cd "$STAGE" && zip -q -X -r "$OUT/deploy-$STAMP.zip" .)
+(cd "$STAGE" && python3 -m zipfile -c "$OUT/deploy-$STAMP.zip" *)
 ( cd "$OUT" && sha256sum "deploy-$STAMP.zip" > "deploy-$STAMP.zip.sha256" )
 echo "OK : ${#FILES[@]} fichiers -> $OUT/deploy-$STAMP.zip"
