@@ -1,0 +1,12 @@
+# Jamais de secrets ni de sauvegardes dans ce dépôt
+.env
+.env.*
+*.log
+*.sql
+*.sql.gz
+*.zip
+*.tar.gz
+*.key
+*.pem
+error_log
+.DS_Store

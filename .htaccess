@@ -1,0 +1,47 @@
+# LNKX — apex https://lnkx.fr (site vitrine Astro statique + liens courts).
+# Copié tel quel dans dist/ par Astro (dossier public/).
+#
+# Les chemins de 6 caractères [a-z0-9] qui ne correspondent à aucun fichier/dossier de la vitrine
+# sont transmis à r.php, qui exécute le front controller Symfony de api.lnkx.fr (même compte o2switch).
+# Chemin du front controller : variable LNKX_API_FRONT_CONTROLLER ci-dessous (sinon ../api.lnkx.fr/public/index.php).
+
+# SetEnv LNKX_API_FRONT_CONTROLLER /home/XXXXXXX/api.lnkx.fr/public/index.php
+
+DirectoryIndex index.html
+ErrorDocument 404 /404.html
+AddType application/manifest+json .webmanifest
+AddDefaultCharset utf-8
+
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+
+    # HTTPS + apex sans www.
+    RewriteCond %{HTTPS} !=on [OR]
+    RewriteCond %{HTTP_HOST} ^www\. [NC]
+    RewriteRule ^ https://lnkx.fr%{REQUEST_URI} [L,R=301]
+
+    # Accès direct à r.php interdit (uniquement via la réécriture interne).
+    RewriteCond %{ENV:REDIRECT_STATUS} ^$
+    RewriteRule ^r\.php$ - [R=404,L]
+
+    # Lien court : /abc234 (6 caractères minuscules/chiffres), hors fichiers et dossiers existants.
+    RewriteCond %{REQUEST_FILENAME} !-f
+    RewriteCond %{REQUEST_FILENAME} !-d
+    RewriteRule ^([a-z0-9]{6})$ r.php [L,QSA]
+</IfModule>
+
+<IfModule mod_headers.c>
+    Header always set X-Content-Type-Options "nosniff"
+    Header always set Referrer-Policy "strict-origin-when-cross-origin"
+    <FilesMatch "\.(woff2|png|ico|svg|webmanifest)$">
+        Header set Cache-Control "public, max-age=2592000"
+    </FilesMatch>
+</IfModule>
+
+<IfModule mod_deflate.c>
+    AddOutputFilterByType DEFLATE text/html text/css text/plain text/xml application/xml application/javascript application/json image/svg+xml application/manifest+json
+</IfModule>
+
+<FilesMatch "^\.">
+    Require all denied
+</FilesMatch>

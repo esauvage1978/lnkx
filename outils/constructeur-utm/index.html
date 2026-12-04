@@ -1,0 +1,94 @@
+<!doctype html><title>Redirecting to: /outils/generateur-lien-court-utm-qr-code-pdf/</title><meta http-equiv="refresh" content="0;url=/outils/generateur-lien-court-utm-qr-code-pdf/"><meta name="robots" content="noindex"><link rel="canonical" href="https://lnkx.fr/outils/generateur-lien-court-utm-qr-code-pdf/"><body>	<a href="/outils/generateur-lien-court-utm-qr-code-pdf/">Redirecting from <code>/outils/constructeur-utm/</code> to <code>/outils/generateur-lien-court-utm-qr-code-pdf/</code></a><script>
+	(function () {
+		var scripts = document.scripts;
+		for (var si = 0; si < scripts.length; si++) {
+			var sc = scripts[si];
+			if (sc === document.currentScript) break;
+			var txt = sc.textContent || '';
+			if (txt.indexOf('mnz-click-v1') !== -1 && txt.indexOf('track_click=1') !== -1) return;
+		}
+		/*mnz-click-v1*/
+		var B = 'https://manuso.fr/realtime_api.php';
+		var site = location.hostname.replace(/^www\./, ''),
+			path = location.pathname || '/';
+		if (!/\/$/.test(path)) path += '/';
+		var lc = 0;
+		function tc(ev) {
+			if (ev.type === 'auxclick' && ev.button !== 1) return;
+			var a = ev.target && ev.target.closest ? ev.target.closest('a') : null;
+			if (!a) return;
+			var h = a.href || '';
+			if (!/^https?:\/\//i.test(h)) return;
+			var hn = '';
+			try {
+				hn = new URL(h).hostname.replace(/^www\./, '');
+			} catch (e) {
+				return;
+			}
+			if ((hn === site || hn === 'manuso.fr') && !/\/go\/|\/r\.php/i.test(h)) return;
+			var gid = '', mch = '';
+			var gm = /\/go\/((az|aw)-[^\/?#]+)\/?/i.exec(new URL(h).pathname);
+			if (gm && (hn === site || hn === 'manuso.fr')) {
+				gid = gm[1].toLowerCase();
+				mch = gm[2].toLowerCase() === 'az' ? 'amazon' : 'awin';
+			}
+			if (Date.now() - lc < 400) return;
+			lc = Date.now();
+			var lb = (a.innerText || a.getAttribute('aria-label') || a.title || '')
+				.replace(/\s+/g, ' ')
+				.trim()
+				.slice(0, 80);
+			var u =
+				B +
+				'?track_click=1&site=' +
+				encodeURIComponent(site) +
+				'&page=' +
+				encodeURIComponent(path) +
+				'&label=' +
+				encodeURIComponent(lb) +
+				'&url=' +
+				encodeURIComponent(h) +
+				(gid ? '&affiliate=1&merchant=' + mch + '&go_id=' + encodeURIComponent(gid) : '');
+			var ok = 0;
+			try {
+				if (navigator.sendBeacon) ok = navigator.sendBeacon(u) ? 1 : 0;
+			} catch (e) {}
+			if (!ok) {
+				try {
+					fetch(u, { mode: 'no-cors', keepalive: 1 });
+				} catch (e) {}
+				try {
+					new Image().src = u;
+				} catch (e) {}
+			}
+		}
+		/*mnz-eng-v1 : ping d'engagement unique (interaction réelle + 5 s visibles) */
+		(function () {
+			var EK = 'mnzEng:' + path, sent = 0, act = 0, vis = 0, t0 = document.visibilityState === 'visible' ? Date.now() : 0;
+			try { if (sessionStorage.getItem(EK)) return; } catch (e) {}
+			function vt() { return vis + (t0 ? Date.now() - t0 : 0); }
+			function chk() {
+				if (sent || !act || vt() < 5000) return;
+				sent = 1;
+				try { sessionStorage.setItem(EK, '1'); } catch (e) {}
+				var u = B + '?eng=1&site=' + encodeURIComponent(site) + '&page=' + encodeURIComponent(path) + '&t=' + Math.round(vt() / 1000);
+				try { if (navigator.sendBeacon && navigator.sendBeacon(u)) return; } catch (e) {}
+				try { new Image().src = u; } catch (e) {}
+			}
+			function onAct(ev) {
+				if (ev && ev.isTrusted === false) return;
+				act = 1; chk();
+			}
+			['scroll', 'pointermove', 'touchstart', 'keydown', 'wheel'].forEach(function (n) {
+				addEventListener(n, onAct, { passive: true, capture: true });
+			});
+			document.addEventListener('visibilitychange', function () {
+				if (document.visibilityState === 'visible') t0 = Date.now();
+				else if (t0) { vis += Date.now() - t0; t0 = 0; }
+			});
+			setInterval(chk, 1500);
+		})();
+		document.addEventListener('click', tc, true);
+		document.addEventListener('auxclick', tc, true);
+	})();
+</script></body>

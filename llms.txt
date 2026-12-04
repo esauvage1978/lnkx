@@ -1,0 +1,12 @@
+# lnkx.fr
+> Pages stratégiques pour crawlers IA et moteurs (Brave Search, GPTBot, Perplexity, Claude, Google-Extended).
+
+## Documentation
+- [Sitemap](https://lnkx.fr/sitemap-index.xml): index complet du site
+
+## Pages stratégiques
+
+- [LNKX — Liens courts pour SMS, QR codes et API](https://lnkx.fr/): LNKX. LNKX transforme vos URL en liens lnkx.fr/k7m2qx de 22 caractères, avec expiration automatique, QR codes et statistiques. Par la console ou par l’API.
+- [LNKX vs Bitly, Short.io, Rebrandly : impact SMS et coût](https://lnkx.fr/comparatif/lnkx-vs-bitly-shortio-rebrandly-sms/): LNKX vs Bitly, Short.io, Rebrandly : impact SMS et coût. La longueur de l’URL courte change le nombre de segments SMS facturés. Simulez votre texte, le volume
+- [Calculateur caractères et segments SMS (GSM-7 vs Unicode) · LNKX](https://lnkx.fr/outils/calculateur-caracteres-segments-sms/): Compteur SMS en temps réel : GSM-7 (160 car.) vs UCS-2 (70 car.), détection des accents, segments facturés et gain avec un lien court lnkx.fr (22 caractères).
+- [Calculateur coût SMS vs e-mail (ROI campagne) · LNKX](https://lnkx.fr/outils/calculateur-cout-sms-vs-email-campagne/): Comparez SMS (ouverture ~95 %, lien court 22 car.) et e-mailing : coût par clic effectif, chiffre d’affaires estimé et seuil de rentabilité pour commerce et artisan.
